@@ -15,7 +15,7 @@
 <meta property="og:title" content="Ohore Christian | Full-Stack Web Developer for Hire">
 <meta property="og:description" content="Websites, web apps and APIs from database to interface. See packages and pay securely online.">
 <meta property="og:image" content="https://www.tianit.online/profile.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US"><meta property="og:image:alt" content="Portrait of Ohore Christian, full-stack developer"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Ohore Christian | Full-Stack Web Developer for Hire"><meta name="twitter:description" content="Websites, web apps and APIs from database to interface. Remote, worldwide.">
 <meta name="twitter:image" content="https://www.tianit.online/profile.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310b981'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' fill='%23010308' font-family='Arial'%3EOC%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -78,6 +78,7 @@ nav.scrolled{background:rgba(1,3,8,.94);box-shadow:0 10px 30px -12px rgba(0,0,0,
   <div>
    <p class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold mb-6"><span class="w-2 h-2 rounded-full bg-primary"></span>Available for remote roles, freelance projects and custom builds</p>
    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08] mb-5">I build the API, the database and the interface <span class="gt">as one system.</span></h1>
+   <p id="role" class="font-mono text-primary text-sm mb-4 h-5" aria-hidden="true"></p>
    <p class="text-lg text-textMuted max-w-xl mb-8">I'm <strong class="text-white">Ohore Christian</strong>, a full-stack developer with 5+ years shipping REST APIs, multi-tenant SaaS and real-time products with React, Node.js, Python and PostgreSQL.</p>
    <div class="flex flex-wrap gap-3 noprint">
     <a href="#projects" class="btn-p font-bold px-7 py-3.5 rounded-2xl">View my work</a>
@@ -201,6 +202,7 @@ nav.scrolled{background:rgba(1,3,8,.94);box-shadow:0 10px 30px -12px rgba(0,0,0,
   <label class="block text-sm font-semibold">I am contacting you as<select name="role" class="mt-1.5 w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 font-normal"><option>Client with a project</option><option>Employer or recruiter</option><option>Collaborator</option><option>Other</option></select></label>
   <label class="block text-sm font-semibold">Company or country (optional)<input name="org" autocomplete="organization" class="mt-1.5 w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 font-normal"></label>
   <label class="block text-sm font-semibold">Message<textarea name="msg" rows="4" required class="mt-1.5 w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 font-normal"></textarea></label>
+  <input name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
   <p id="fm" class="text-sm min-h-[1.25rem]" role="status"></p>
   <button class="btn-p w-full font-bold py-3.5 rounded-xl">Send message</button>
  </form>
@@ -253,6 +255,7 @@ nav.scrolled{background:rgba(1,3,8,.94);box-shadow:0 10px 30px -12px rgba(0,0,0,
   <button class="btn-p w-full font-bold py-3.5 rounded-xl" id="ckb">Continue to secure payment</button>
  </form>
 </div>
+<div id="cmdk" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm items-start justify-center pt-[15vh] px-4" role="dialog" aria-modal="true" aria-label="Command menu"><div class="glass rounded-2xl w-full max-w-lg overflow-hidden"><input id="cmi" placeholder="Jump to... (try pricing)" aria-label="Search commands" autocomplete="off" class="w-full bg-transparent px-5 py-4 outline-none border-b border-slate-800"><ul id="cml" class="max-h-72 overflow-y-auto p-2"></ul></div></div>
 <div id="thanks" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[80] glass rounded-2xl px-6 py-4 text-sm max-w-md text-center" role="status">Thank you. Your payment is being confirmed and I will email you shortly. <button class="underline ml-2" onclick="this.parentNode.remove()">Close</button></div>
 <div id="modal" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mt">
  <div class="glass rounded-3xl p-7 max-w-xl w-full max-h-[90vh] overflow-y-auto relative">
@@ -267,8 +270,9 @@ nav.scrolled{background:rgba(1,3,8,.94);box-shadow:0 10px 30px -12px rgba(0,0,0,
 <script>
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
-const EMAIL='ohore4luv@yahoo.com',FORM_ENDPOINT='';
+const EMAIL='ohore4luv@yahoo.com';
 const API_BASE=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:3000':location.origin; // live: same site (Vercel /api); local: node server on port 3000
+const FORM_ENDPOINT=API_BASE+'/api/contact'; // contact form is delivered by the backend (Brevo); mailto is only the fallback
 const PAY_LINKS={USD:{starter:'',business:'',webapp:''},NGN:{starter:'',business:'',webapp:''}}; // optional: hosted payment links (Paystack, Stripe, PayPal) if you skip the backend
 const PLANS={starter:['Starter Website',{USD:'$250',NGN:'₦150,000'}],business:['Business Website',{USD:'$750',NGN:'₦450,000'}],webapp:['Custom Web App',{USD:'$2,000',NGN:'₦1,200,000'}]}; // keep in step with the cards and server/server.js // set FORM_ENDPOINT to a Formspree/Getform URL to send without opening an email app
 const nav=[['about','About'],['services','Services'],['projects','Projects'],['pricing','Pricing'],['experience','Experience'],['faq','FAQ']];
@@ -388,7 +392,7 @@ const FL=[['fa-window-maximize','Browser','React / JavaScript interface','The cu
 ['fa-server','API','Node.js / Express','The API validates the order, rate-limits abuse and looks the price up on the server, so it cannot be changed from the browser.',['Node.js','Express','REST'],'200 OK  order validated, price resolved on the server'],
 ['fa-credit-card','Payment','Paystack hosted checkout','The customer is sent to a hosted payment page. Card details never reach my servers.',['Paystack','HTTPS'],'Redirect to hosted checkout  payment reference created'],
 ['fa-shield-halved','Webhook','Signed payment event','Paystack confirms the payment with a signed webhook. The signature is verified (HMAC-SHA512) before anything is trusted.',['Webhooks','HMAC','Security'],'POST /api/paystack-webhook  signature verified'],
-['fa-envelope-circle-check','Notification','Email to both sides','The owner and the customer are emailed over SMTP, so nothing depends on someone watching a dashboard.',['SMTP','Nodemailer'],'Emails sent to the owner and the customer']];
+['fa-envelope-circle-check','Notification','Email to both sides','The owner and the customer are emailed through the Brevo email API, so nothing depends on someone watching a dashboard.',['Brevo API','Transactional email'],'Emails sent to the owner and the customer']];
 const fnE=$('#fn'),fr=$('#fr'),fl=$('#fl');let busy=false;
 FL.forEach((t,i)=>{const li=mk('li'),b=mk('button','fnode glass w-full h-full rounded-2xl p-4 text-left border',`<span class="text-xs text-textMuted">Step ${i+1}</span><i class="fas ${t[0]} text-primary text-xl block my-2"></i><span class="font-bold block">${t[1]}</span><span class="text-xs text-textMuted">${t[2]}</span>`);b.type='button';b.onclick=()=>{if(!busy)showStep(i)};li.append(b);fnE.append(li)});
 function showStep(i,mark){[...fnE.children].forEach((li,k)=>{const b=li.firstChild;b.classList.toggle('on',k==i);b.classList.toggle('done',!!mark&&k<i);b.setAttribute('aria-pressed',k==i)});const t=FL[i];$('#fh').textContent=t[1]+': '+t[2];$('#fd').textContent=t[3];$('#ft').innerHTML=t[4].map(x=>`<span class="btn text-primary px-3 py-1.5 rounded-xl text-xs font-mono">${x}</span>`).join('');$('#fp').style.width=((i+1)/FL.length*100)+'%'}
@@ -397,6 +401,16 @@ fr.onclick=async()=>{if(busy)return;busy=true;fr.disabled=true;fl.innerHTML='';c
  for(let i=0;i<FL.length;i++){showStep(i,true);const p=mk('p','text-slate-300',`<span class="text-primary">${String(i+1).padStart(2,'0')}</span> `);p.append(FL[i][5]);fl.append(p);await new Promise(r=>setTimeout(r,gap))}
  fl.append(mk('p','text-emerald-400 pt-1','Done: order confirmed and both sides notified.'));busy=false;fr.disabled=false;fr.innerHTML='<i class="fas fa-rotate-right mr-2"></i>Run it again'};
 showStep(0);$('#fp').style.width='0';idle();
+// command menu (Ctrl/Cmd+K or "/"): jump anywhere, copy email, switch currency, run the demo
+(function(){const K=$('#cmdk'),I=$('#cmi'),L=$('#cml');let sel=0,vis=[];
+const items=[...nav.map(([h,t])=>['Go to '+t,()=>$('#'+h).scrollIntoView({behavior:'smooth'})]),['Go to Contact',()=>$('#contact').scrollIntoView({behavior:'smooth'})],['Copy email address',()=>$('#cp').click()],['Switch currency (USD / NGN)',()=>setCur(CUR=='USD'?'NGN':'USD')],['Run the live order demo',()=>{$('#flow').scrollIntoView({behavior:'smooth'});$('#fr').click()}],['Save CV as PDF',()=>window.print()],['Open GitHub',()=>open('https://github.com/xtianit','_blank','noopener')],['Open LinkedIn',()=>open('https://www.linkedin.com/in/tianit/','_blank','noopener')]];
+const draw=()=>{const q=I.value.toLowerCase();vis=items.filter(i=>i[0].toLowerCase().includes(q));sel=Math.min(sel,Math.max(vis.length-1,0));L.innerHTML='';vis.forEach((it,n)=>{const li=mk('li','px-4 py-2.5 rounded-xl cursor-pointer text-sm '+(n==sel?'bg-primary/15 text-primary':'text-textMuted'));li.textContent=it[0];li.onclick=()=>go(n);L.append(li)});if(!vis.length)L.append(mk('li','px-4 py-2.5 text-sm text-textMuted','No match'))};
+const close=()=>{K.classList.add('hidden');K.classList.remove('flex')},show=()=>{K.classList.remove('hidden');K.classList.add('flex');I.value='';sel=0;draw();I.focus()},go=n=>{const it=vis[n];if(!it)return;close();it[1]()};
+addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName),hid=K.classList.contains('hidden');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();hid?show():close();return}if(e.key=='/'&&!typing&&hid){e.preventDefault();show();return}if(hid)return;if(e.key=='Escape')close();else if(e.key=='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,vis.length-1);draw()}else if(e.key=='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);draw()}else if(e.key=='Enter'){e.preventDefault();go(sel)}});
+I.oninput=()=>{sel=0;draw()};K.onclick=e=>{if(e.target==K)close()};
+const b=mk('button','btn px-2.5 py-1 rounded-lg text-xs font-mono','Ctrl K');b.type='button';b.setAttribute('aria-label','Open command menu');b.onclick=show;$('#links').insertBefore(b,$('#links').lastChild)})();
+// hero: rotating "building ..." line
+(function(){const el=$('#role');if(!el)return;const R=['REST APIs','SaaS platforms','real-time systems','React interfaces','PostgreSQL schemas'];if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent='> building '+R[0];return}let i=0,j=0,del=false;(function t(){const w=R[i];el.textContent='> building '+w.slice(0,j)+'|';if(!del&&j<w.length)j++;else if(!del){del=true;return setTimeout(t,1400)}else if(j>0)j--;else{del=false;i=(i+1)%R.length}setTimeout(t,del?35:70)})()})();
 $('#yr').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
